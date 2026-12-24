@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0f172a" flood-opacity=".16"/></filter>
+</defs>
+<rect width="640" height="480" fill="url(#bg)"/>
+<circle cx="535" cy="85" r="95" fill="#1d4ed8" opacity=".08"/>
+<circle cx="85" cy="405" r="130" fill="#1d4ed8" opacity=".06"/>
+<g opacity=".18" stroke="#1d4ed8" stroke-width="2"><path d="M0 350H640M0 370H640M0 390H640"/></g>
+<g filter="url(#shadow)" stroke="#0f172a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><rect x="210" y="155" width="220" height="145" rx="28" fill="#1d4ed8"/>
+<rect x="250" y="180" width="140" height="62" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="5"/>
+<rect x="266" y="193" width="108" height="35" rx="4" fill="#a7f3d0" stroke="none"/>
+<circle cx="320" cy="270" r="14" fill="#f8fafc"/><path d="M430 225h70" stroke="#1d4ed8" stroke-width="5" stroke-dasharray="8 8"/></g>
+<rect x="24" y="24" width="110" height="32" rx="16" fill="#1d4ed8" opacity=".13"/>
+<text x="79" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#0f172a">TECHCAN</text>
+<text x="320" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#0f172a">Laser Level 3D 12 Garis</text>
+<text x="320" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#1d4ed8">ALAT UKUR</text>
+</svg>

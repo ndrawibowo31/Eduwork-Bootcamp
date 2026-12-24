@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcfce7"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0f172a" flood-opacity=".16"/></filter>
+</defs>
+<rect width="640" height="480" fill="url(#bg)"/>
+<circle cx="535" cy="85" r="95" fill="#16a34a" opacity=".08"/>
+<circle cx="85" cy="405" r="130" fill="#16a34a" opacity=".06"/>
+<g opacity=".18" stroke="#16a34a" stroke-width="2"><path d="M0 350H640M0 370H640M0 390H640"/></g>
+<g filter="url(#shadow)" stroke="#14532d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M300 205L220 355M340 205L420 355" stroke="#16a34a" stroke-width="34"/><path d="M285 200L250 135L315 185L320 240M355 200L390 135L325 185L320 240" fill="#14532d"/><circle cx="320" cy="220" r="24" fill="#f8fafc"/></g>
+<rect x="24" y="24" width="110" height="32" rx="16" fill="#16a34a" opacity=".13"/>
+<text x="79" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#14532d">TECHCAN</text>
+<text x="320" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#0f172a">Tang Kombinasi 8 Inci</text>
+<text x="320" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#16a34a">PERKAKAS TANGAN</text>
+</svg>

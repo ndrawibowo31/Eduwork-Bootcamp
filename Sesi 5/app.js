@@ -6,7 +6,6 @@ const $=id=>document.getElementById(id);
 const el={brandStrong:document.querySelector(".brand-strong"),brandLight:document.querySelector(".brand-light"),search:$("searchInput"),searchBtn:$("searchBtn"),cartBtn:$("cartBtn"),cartText:$("cartTopText"),categoryNav:$("categoryNav"),mobileCategory:$("mobileActiveCategory"),category:$("categorySelect"),sort:$("sortSelect"),perPage:$("perPageSelect"),reset:$("resetBtn"),info:$("resultInfo"),hero:$("heroMain"),heroTitle:$("heroMainTitle"),heroSub:$("heroMainSub"),dots:$("heroDots"),prev:$("heroPrev"),next:$("heroNext"),sub1:$("heroSub1"),sub1Title:$("heroSub1Title"),sub1Text:$("heroSub1Text"),sub2:$("heroSub2"),sub2Title:$("heroSub2Title"),sub2Text:$("heroSub2Text"),newHeading:$("newProductsHeading"),newGrid:$("newProductsGrid"),specialHeading:$("specialProductsHeading"),specialGrid:$("specialProductsGrid"),allHeading:$("allProductsHeading"),list:$("productList"),pagination:$("pagination"),cartBody:$("cartModalBody"),cartFooter:$("cartModalFooter"),detailImg:$("detailImg"),detailCat:$("detailCategory"),detailName:$("detailName"),detailDesc:$("detailDesc"),detailPrice:$("detailPrice"),qty:$("detailQty"),qtyDec:$("detailQtyDec"),qtyInc:$("detailQtyInc"),detailAdd:$("detailAddBtn"),detailBuy:$("detailBuyNowBtn")};
 const money=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const productImage=p=>p.image;
 const categories=[...new Set(products.map(p=>p.category))];
 const banners=[
  {title:"TOOLS FOR BETTER WORK",sub:"Peralatan teknik untuk mendukung pekerjaan konstruksi dan lapangan.",img:"https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85"},
@@ -28,7 +27,7 @@ function filtered(){
  return list;
 }
 function productCard(p,showBadge=false){
- return `<div class="col"><article class="product-card" data-detail="${p.id}"><div class="product-img-wrap"><span class="product-cat-tag">${safe(p.category)}</span><img src="${productImage(p)}" alt="${safe(p.name)}" loading="lazy"></div><div class="product-body"><div class="product-title">${safe(p.name)}</div><div class="product-desc">${safe(p.description)}</div><div class="price-wrap"><span class="price-new">${money(p.price)}</span></div><button class="btn-add-cart" type="button" data-add="${p.id}">＋ Tambah ke Keranjang</button></div></article></div>`;
+ return `<div class="col"><article class="product-card" data-detail="${p.id}"><div class="product-img-wrap"><span class="product-cat-tag">${safe(p.category)}</span><img src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x600/e8eefb/172554?text=TechCan+Tools'"></div><div class="product-body"><div class="product-title">${safe(p.name)}</div><div class="product-desc">${safe(p.description)}</div><div class="price-wrap"><span class="price-new">${money(p.price)}</span></div><button class="btn-add-cart" type="button" data-add="${p.id}">＋ Tambah ke Keranjang</button></div></article></div>`;
 }
 function render(){
  const list=filtered(),total=list.length,totalPages=Math.max(1,Math.ceil(total/state.perPage));
@@ -70,13 +69,13 @@ function updateCart(){el.cartText.textContent=`Keranjang: ${count()} item - ${mo
 function renderCart(){
  const entries=Object.entries(cart);
  if(!entries.length){el.cartBody.innerHTML='<div class="text-center py-5"><div style="font-size:3rem">🛒</div><h6 class="mt-3 fw-bold">Keranjang masih kosong</h6><p class="text-muted small mb-0">Tambahkan produk pilihan Anda.</p></div>';el.cartFooter.innerHTML="";return;}
- el.cartBody.innerHTML=entries.map(([id,q])=>{const p=products.find(x=>x.id===Number(id));return `<div class="cart-row"><img class="cart-item-img" src="${productImage(p)}" alt="${safe(p.name)}"><div class="flex-grow-1" style="min-width:120px"><h6 class="mb-1" style="font-size:.86rem">${safe(p.name)}</h6><small class="text-muted">${money(p.price)}</small></div><div class="d-flex align-items-center gap-1 ms-auto"><button class="btn btn-sm btn-outline-secondary" data-dec="${id}">−</button><span class="fw-bold px-1">${q}</span><button class="btn btn-sm btn-outline-secondary" data-inc="${id}">+</button></div><div class="fw-bold small text-primary">${money(p.price*q)}</div><button class="btn btn-sm btn-outline-danger" data-del="${id}">🗑️</button></div>`;}).join("");
+ el.cartBody.innerHTML=entries.map(([id,q])=>{const p=products.find(x=>x.id===Number(id));return `<div class="cart-row"><img class="cart-item-img" src="${safe(p.image)}" alt="${safe(p.name)}"><div class="flex-grow-1" style="min-width:120px"><h6 class="mb-1" style="font-size:.86rem">${safe(p.name)}</h6><small class="text-muted">${money(p.price)}</small></div><div class="d-flex align-items-center gap-1 ms-auto"><button class="btn btn-sm btn-outline-secondary" data-dec="${id}">−</button><span class="fw-bold px-1">${q}</span><button class="btn btn-sm btn-outline-secondary" data-inc="${id}">+</button></div><div class="fw-bold small text-primary">${money(p.price*q)}</div><button class="btn btn-sm btn-outline-danger" data-del="${id}">🗑️</button></div>`;}).join("");
  el.cartFooter.innerHTML=`<div class="w-100 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2"><div><span class="text-muted small">Total (${count()} item):</span><div class="fs-5 fw-bold">${money(total())}</div></div><div class="d-flex gap-2"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Lanjut Belanja</button><button class="btn btn-primary" id="checkoutBtn">Checkout</button></div></div>`;
  $("checkoutBtn").addEventListener("click",checkout);
 }
 function openDetail(id){
  const p=products.find(x=>x.id===Number(id));if(!p)return;detailId=p.id;detailQty=1;
- el.detailImg.src=productImage(p);el.detailImg.alt=p.name;
+ el.detailImg.src=p.image;el.detailImg.onerror=()=>{el.detailImg.onerror=null;el.detailImg.src="https://placehold.co/600x600/e8eefb/172554?text=TechCan+Tools";};
  el.detailCat.textContent=p.category;el.detailName.textContent=p.name;el.detailDesc.textContent=p.description;el.detailPrice.textContent=money(p.price);el.qty.textContent=detailQty;
  bootstrap.Modal.getOrCreateInstance($("productDetailModal")).show();
 }

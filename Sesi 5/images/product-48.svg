@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffedd5"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0f172a" flood-opacity=".16"/></filter>
+</defs>
+<rect width="640" height="480" fill="url(#bg)"/>
+<circle cx="535" cy="85" r="95" fill="#ea580c" opacity=".08"/>
+<circle cx="85" cy="405" r="130" fill="#ea580c" opacity=".06"/>
+<g opacity=".18" stroke="#ea580c" stroke-width="2"><path d="M0 350H640M0 370H640M0 390H640"/></g>
+<g filter="url(#shadow)" stroke="#7c2d12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M235 155H405L380 355H260Z" fill="#ea580c"/><path d="M260 210H380M255 260H385M250 310H390" stroke="#ffedd5" stroke-width="10"/><path d="M235 155H405" stroke="#7c2d12" stroke-width="15"/></g>
+<rect x="24" y="24" width="110" height="32" rx="16" fill="#ea580c" opacity=".13"/>
+<text x="79" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#7c2d12">TECHCAN</text>
+<text x="320" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#0f172a">Cetakan Kubus Beton 15 cm</text>
+<text x="320" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#ea580c">PERALATAN KONSTRUKSI</text>
+</svg>
