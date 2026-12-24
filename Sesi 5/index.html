@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechCan | Toko Peralatan Teknik</title>
+<link href="bootstrap-5.3.9-dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header class="top-header">
+  <div class="container">
+    <div class="row align-items-center g-2">
+      <div class="col-6 col-md-3 order-1">
+        <a href="#" class="brand-logo"><span class="brand-strong">Tech</span><span class="brand-light">Can</span></a>
+      </div>
+      <div class="col-6 col-md-3 order-2 order-md-3 text-end">
+        <button class="cart-top-btn" id="cartBtn" type="button">🛒 <span id="cartTopText">Keranjang: 0 item - Rp 0</span></button>
+      </div>
+      <div class="col-12 col-md-6 order-3 order-md-2">
+        <div class="input-group header-search">
+          <input type="search" id="searchInput" class="form-control" placeholder="Cari peralatan teknik, alat ukur, perkakas..." aria-label="Cari produk">
+          <button class="btn" id="searchBtn" type="button" aria-label="Cari">🔍</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="navbar navbar-expand-lg main-nav">
+  <div class="container">
+    <span class="navbar-text text-white d-lg-none small fw-semibold" id="mobileActiveCategory">Semua Kategori</span>
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavCollapse" aria-controls="mainNavCollapse" aria-expanded="false" aria-label="Buka navigasi">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavCollapse">
+      <ul class="navbar-nav me-auto" id="categoryNav"></ul>
+      <span class="navbar-text text-white-50 small d-none d-lg-inline">Engineering tools & construction supplies</span>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-3 py-md-4">
+  <section class="row g-2 g-md-3" aria-label="Banner promosi">
+    <div class="col-12 col-lg-8">
+      <div class="hero-main" id="heroMain">
+        <div class="hero-main-content">
+          <div class="hero-main-title" id="heroMainTitle">TOOLS FOR BETTER WORK</div>
+          <p class="hero-main-sub" id="heroMainSub">Peralatan teknik untuk mendukung pekerjaan konstruksi dan lapangan.</p>
+          <a class="hero-btn" href="#allProductsSection">Belanja Sekarang</a>
+        </div>
+        <div class="hero-dots" id="heroDots"></div>
+        <div class="hero-slider-arrows">
+          <button class="hero-arrow-btn" id="heroPrev" aria-label="Banner sebelumnya">❮</button>
+          <button class="hero-arrow-btn" id="heroNext" aria-label="Banner berikutnya">❯</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-4">
+      <div class="hero-sub" id="heroSub1">
+        <div class="hero-sub-content"><div class="hero-sub-title" id="heroSub1Title">PRECISION TOOLS</div><p class="hero-sub-text" id="heroSub1Text">Alat ukur untuk pekerjaan presisi.</p></div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-4 d-lg-none">
+      <div class="hero-sub" id="heroSub2">
+        <div class="hero-sub-content"><div class="hero-sub-title" id="heroSub2Title">PROJECT ESSENTIALS</div><p class="hero-sub-text" id="heroSub2Text">Perlengkapan wajib di lapangan.</p></div>
+      </div>
+    </div>
+    <div class="col-lg-4 d-none d-lg-block">
+      <div class="hero-sub" id="heroSub2">
+        <div class="hero-sub-content"><div class="hero-sub-title" id="heroSub2Title">PROJECT ESSENTIALS</div><p class="hero-sub-text" id="heroSub2Text">Perlengkapan wajib di lapangan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="filter-bar mt-3 mb-3">
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-sm-6 col-md-3">
+        <label for="categorySelect" class="form-label d-block">Kategori Aktif</label>
+        <select id="categorySelect" class="form-select form-select-sm"></select>
+      </div>
+      <div class="col-6 col-sm-6 col-md-3">
+        <label for="sortSelect" class="form-label d-block">Urutkan Harga</label>
+        <select id="sortSelect" class="form-select form-select-sm">
+          <option value="default">Default</option><option value="asc">Termurah ke Termahal</option><option value="desc">Termahal ke Termurah</option>
+        </select>
+      </div>
+      <div class="col-6 col-sm-6 col-md-2">
+        <label for="perPageSelect" class="form-label d-block">Per Halaman</label>
+        <select id="perPageSelect" class="form-select form-select-sm">
+          <option value="8" selected>8</option><option value="12">12</option><option value="24">24</option><option value="50">50</option>
+        </select>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="d-flex justify-content-between justify-content-md-end align-items-center gap-2 mt-2 mt-md-0">
+          <small class="text-muted" id="resultInfo" aria-live="polite"></small>
+          <button class="btn btn-sm btn-outline-secondary flex-shrink-0" id="resetBtn" type="button">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="newProductsSection">
+    <h2 class="section-heading" id="newProductsHeading">Produk Terbaru</h2>
+    <div class="row row-cols-2 row-cols-sm-2 row-cols-md-4 g-2 g-md-3" id="newProductsGrid"></div>
+  </section>
+  <section id="specialProductsSection" class="mt-3 mt-md-4">
+    <h2 class="section-heading" id="specialProductsHeading">Produk Pilihan</h2>
+    <div class="row row-cols-2 row-cols-sm-2 row-cols-md-4 g-2 g-md-3" id="specialProductsGrid"></div>
+  </section>
+  <section id="allProductsSection" class="mt-3 mt-md-4">
+    <h2 class="section-heading" id="allProductsHeading">Katalog Lengkap TechCan</h2>
+    <div class="row row-cols-2 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-2 g-md-3" id="productList"></div>
+    <nav aria-label="Navigasi halaman" class="mt-3 mt-md-4"><ul class="pagination justify-content-center flex-wrap" id="pagination"></ul></nav>
+  </section>
+
+  <section class="row g-2 g-md-3 mt-3 mt-md-4" id="promoBlocksRow">
+    <div class="col-12 col-md-4"><div class="promo-block promo-one"><div class="promo-content"><div class="promo-title">ALAT UKUR PRESISI</div><p class="promo-sub">Dukung pengukuran dan survei lapangan dengan alat yang tepat.</p></div></div></div>
+    <div class="col-12 col-md-4"><div class="promo-block promo-two"><div class="promo-content"><div class="promo-title">PERKAKAS KONSTRUKSI</div><p class="promo-sub">Perlengkapan kerja untuk kebutuhan proyek harian.</p></div></div></div>
+    <div class="col-12 col-md-4"><div class="promo-block promo-three"><div class="promo-content"><div class="promo-title">SAFETY FIRST</div><p class="promo-sub">Perlengkapan keselamatan untuk pekerja lapangan.</p></div></div></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-3 g-md-4">
+      <div class="col-12 col-sm-6 col-md-3"><h6>Tentang TechCan</h6><ul><li><a href="#allProductsSection">Profil Toko</a></li><li><a href="#allProductsSection">Katalog Produk</a></li><li><a href="#allProductsSection">Produk Terbaru</a></li><li><a href="#allProductsSection">Produk Pilihan</a></li></ul></div>
+      <div class="col-12 col-sm-6 col-md-3"><h6>Layanan</h6><ul><li><a href="#allProductsSection">Informasi Pengiriman</a></li><li><a href="#allProductsSection">Metode Pembayaran</a></li><li><a href="#allProductsSection">Pengembalian Produk</a></li><li><a href="#allProductsSection">Bantuan Belanja</a></li></ul></div>
+      <div class="col-12 col-sm-6 col-md-3"><h6>Akun Saya</h6><ul><li><a href="#allProductsSection">Pesanan Saya</a></li><li><a href="#allProductsSection" id="footerCartLink">Keranjang Belanja</a></li><li><a href="#allProductsSection">Daftar Favorit</a></li><li><a href="#allProductsSection">Lacak Pesanan</a></li></ul></div>
+      <div class="col-12 col-sm-6 col-md-3"><h6>Hubungi Kami</h6><p class="mb-1">📍 Indonesia</p><p class="mb-1">📞 Kontak layanan pelanggan</p><p class="mb-1">✉️ support@techcan.id</p><div class="mt-2">🌐 ◎ ▶</div></div>
+    </div>
+    <hr><div class="text-center small">© 2026 TechCan. Toko Peralatan Teknik & Konstruksi.</div>
+  </div>
+</footer>
+
+<!-- Detail product modal -->
+<div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+ <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"><div class="modal-content border-0 shadow">
+  <div class="modal-header border-bottom-0 pb-0"><h5 class="modal-title fw-bold" id="detailModalLabel">Detail Produk</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+  <div class="modal-body pt-2"><div class="row g-3 g-md-4 align-items-start">
+   <div class="col-12 col-md-5"><div class="detail-img-wrap"><img id="detailImg" src="" alt="Detail produk"></div></div>
+   <div class="col-12 col-md-7"><span class="detail-cat-badge" id="detailCategory"></span><h4 class="fw-bold mb-2" id="detailName"></h4><p class="text-muted small mb-3" id="detailDesc"></p><div class="detail-price-now mb-3" id="detailPrice"></div><hr>
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3"><div><small class="text-muted d-block mb-1 fw-semibold">Jumlah</small><div class="qty-box"><button type="button" id="detailQtyDec">−</button><span id="detailQty">1</span><button type="button" id="detailQtyInc">+</button></div></div><div class="small text-muted">✅ Stok tersedia<br>🚚 Gratis ongkir min. Rp 200.000</div></div>
+    <div class="d-flex flex-column flex-sm-row gap-2 mt-3"><button type="button" class="btn btn-dark flex-fill fw-semibold" id="detailAddBtn">🛒 Tambah ke Keranjang</button><button type="button" class="btn btn-outline-dark flex-fill fw-semibold" id="detailBuyNowBtn">⚡ Beli Sekarang</button></div>
+   </div>
+  </div></div>
+ </div></div>
+</div>
+
+<!-- Cart modal -->
+<div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg"><div class="modal-content">
+ <div class="modal-header text-white" style="background:var(--nav-bg)"><h5 class="modal-title">🛍️ Keranjang Belanja</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+ <div class="modal-body" id="cartModalBody"></div><div class="modal-footer" id="cartModalFooter"></div>
+</div></div></div>
+<script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body></html>
