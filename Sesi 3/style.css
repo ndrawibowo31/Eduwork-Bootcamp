@@ -183,3 +183,22 @@ h1, h2, h3 { font-family: 'Manrope', sans-serif; line-height: 1.18; letter-spaci
   .bio-grid, .skills-grid { grid-template-columns: 1fr; }
   .skill-card p { min-height: auto; }
 }
+
+
+/* Bootstrap 5.3.9 integration: preserve the original portfolio styling */
+.skills-grid.row,
+.portfolio-grid.row { margin-left: 0; margin-right: 0; }
+.skills-grid > .skill-card,
+.portfolio-grid > .project-card { width: auto; }
+.skill-card.card,
+.project-card.card { padding: 0; color: inherit; }
+.skill-card.card { padding: 27px 23px; }
+.project-card.card { border-color: var(--line); }
+.project-card .project-info { flex: 1; }
+.tags .badge { font-size: 9px; font-weight: 700; letter-spacing: 0; }
+.project-category.badge { font-size: 8px; padding: 7px 11px; }
+.button.btn { line-height: 1.65; }
+.menu-toggle.btn { padding: 3px 10px; border: 0; font-size: 25px; }
+@media (max-width: 640px) {
+  .skill-card.card { padding: 20px 15px; }
+}
