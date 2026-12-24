@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil | Candra Ari Wibowo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #202938; background: #eef2ff;
+    }
+    .page {
+      max-width: 1120px; margin: 0 auto; background: #fff;
+      border: 1px solid #d8deea; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 12px 36px rgba(28, 48, 100, .12);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    .nav td { padding: 18px 24px; border-bottom: 1px solid #e5e9f1; }
+    .brand { font-weight: 700; color: #2445b8; letter-spacing: .4px; }
+    .menu { text-align: right; }
+    .menu a { color: #344054; text-decoration: none; margin-left: 22px; font-size: 14px; }
+    .menu a:hover { color: #3155d9; }
+    .hero td { width: 50%; padding: 54px 38px; vertical-align: middle; }
+    .eyebrow { color: #3155d9; text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 12px 0; }
+    .hero p { color: #667085; line-height: 1.7; max-width: 500px; }
+    .cta {
+      display: inline-block; margin-top: 12px; padding: 12px 18px;
+      color: #fff; background: #3155d9; border-radius: 7px;
+      text-decoration: none; font-size: 14px; font-weight: 700;
+    }
+    .hero-visual {
+      min-height: 280px; border-radius: 14px;
+      background: linear-gradient(135deg, #172d70, #3155d9 58%, #69b9e8);
+      display: flex; align-items: center; justify-content: center;
+      color: white; text-align: center; padding: 28px;
+    }
+    .monogram { font-size: 74px; font-weight: 800; letter-spacing: 5px; }
+    .visual-caption { font-size: 13px; opacity: .85; margin-top: 8px; }
+    .section { padding: 38px 28px; border-top: 1px solid #e5e9f1; }
+    .section-title { text-align: center; margin: 0 0 8px; font-size: 27px; }
+    .section-subtitle { text-align: center; color: #98a2b3; font-size: 14px; margin: 0 0 28px; }
+    .bio-table { border-spacing: 9px; }
+    .bio-table td {
+      width: 33.333%; padding: 18px 16px; background: #f6f8fc;
+      border: 1px solid #e6eaf2; border-radius: 8px; vertical-align: top;
+    }
+    .bio-table strong { display: block; font-size: 13px; color: #3155d9; margin-bottom: 7px; }
+    .bio-table span { font-size: 14px; line-height: 1.5; color: #344054; overflow-wrap: anywhere; }
+    .portfolio-table { border-spacing: 12px; }
+    .portfolio-table td {
+      width: 33.333%; border: 1px solid #e1e6ef; border-radius: 9px;
+      overflow: hidden; vertical-align: top; background: #fff;
+    }
+    .project-art {
+      height: 155px; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 18px; font-weight: 700; letter-spacing: 1px;
+      background: linear-gradient(135deg, #263f91, #4e79d8);
+    }
+    .project-art.two { background: linear-gradient(135deg, #155e75, #38a3a5); }
+    .project-art.three { background: linear-gradient(135deg, #334155, #718096); }
+    .project-info { padding: 17px; }
+    .project-info h3 { margin: 0 0 8px; font-size: 16px; }
+    .project-info p { margin: 0; color: #667085; font-size: 13px; line-height: 1.6; }
+    .tag { display: inline-block; margin-top: 12px; color: #3155d9; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    footer { padding: 20px; text-align: center; background: #f8faff; color: #98a2b3; font-size: 12px; border-top: 1px solid #e5e9f1; }
+    @media (max-width: 700px) {
+      body { padding: 10px; }
+      .nav td { padding: 15px; }
+      .menu a { margin-left: 10px; font-size: 12px; }
+      .hero, .hero tbody, .hero tr, .hero td { display: block; width: 100%; }
+      .hero td { padding: 30px 22px; }
+      .hero-visual { min-height: 210px; }
+      .bio-table, .portfolio-table { border-spacing: 5px; }
+      .bio-table tr, .portfolio-table tr { display: block; }
+      .bio-table td { display: inline-block; width: calc(50% - 8px); margin: 3px; }
+      .portfolio-table td { display: block; width: 100%; margin-bottom: 12px; }
+      .section { padding: 30px 14px; }
+    }
+    @media (max-width: 420px) {
+      .nav tr { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      .nav td { display: block; width: 100%; }
+      .menu { text-align: left; }
+      .menu a { margin: 0 14px 0 0; }
+      .bio-table td { width: calc(100% - 8px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- SECTION 1: MENU NAVIGASI -->
+    <table class="nav" aria-label="Menu navigasi">
+      <tr>
+        <td class="brand">CAW. / PROFILE</td>
+        <td class="menu">
+          <a href="#header">Header</a>
+          <a href="#biodata">Biodata</a>
+          <a href="#portofolio">Portofolio</a>
+        </td>
+      </tr>
+    </table>
+
+    <!-- SECTION 2: JUDUL DI KIRI DAN GAMBAR DI KANAN -->
+    <table class="hero" id="header">
+      <tr>
+        <td>
+          <div class="eyebrow">Civil Engineer · Infrastructure · GIS</div>
+          <h1>Halo, saya Candra Ari Wibowo.</h1>
+          <p>
+            Sarjana Terapan Teknik Sipil yang berfokus pada perencanaan infrastruktur,
+            pengawasan konstruksi, analisis data spasial, BIM, dan pengembangan sistem informasi.
+          </p>
+          <a class="cta" href="#biodata">Kenali Saya</a>
+        </td>
+        <td>
+          <div class="hero-visual" role="img" aria-label="Area foto profil Candra Ari Wibowo">
+            <div>
+              <div class="monogram">CAW</div>
+              <div class="visual-caption">AREA FOTO PROFIL</div>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- SECTION 3: BIODATA DALAM 6 KOTAK MENGGUNAKAN HTML TABLE -->
+    <section class="section" id="biodata">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Profil singkat dan informasi pribadi</p>
+      <table class="bio-table" aria-label="Informasi biodata">
+        <tr>
+          <td><strong>Nama Lengkap</strong><span>Candra Ari Wibowo, S.Tr.T.</span></td>
+          <td><strong>Pendidikan</strong><span>D-IV Perancangan Jalan dan Jembatan<br>Politeknik Negeri Semarang · IPK 3,72</span></td>
+          <td><strong>Pekerjaan</strong><span>Teknik Sipil, perencanaan infrastruktur, pengawasan konstruksi, dan pengelolaan data.</span></td>
+        </tr>
+        <tr>
+          <td><strong>Kontak</strong><span>085742587184<br>candraariwibowo35071@gmail.com</span></td>
+          <td><strong>Hobi & Minat</strong><span>Infrastruktur, teknologi konstruksi, GIS, BIM, dan pengembangan sistem digital.</span></td>
+          <td><strong>Alamat</strong><span>Tangerang Selatan, Banten 15229</span></td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- SECTION 4: PORTOFOLIO -->
+    <section class="section" id="portofolio">
+      <h2 class="section-title">Portofolio</h2>
+      <p class="section-subtitle">Pengalaman dan proyek pilihan</p>
+      <table class="portfolio-table" aria-label="Daftar portofolio">
+        <tr>
+          <td>
+            <div class="project-art">HOUSIN</div>
+            <div class="project-info">
+              <h3>HOUSIN – Sistem Informasi</h3>
+              <p>Pengembangan sistem informasi untuk mendukung monitoring dan evaluasi penanganan kawasan permukiman.</p>
+              <span class="tag">System Development</span>
+            </div>
+          </td>
+          <td>
+            <div class="project-art two">TERAS TOD</div>
+            <div class="project-info">
+              <h3>TERAS TOD – Dashboard GIS</h3>
+              <p>Pengelolaan data spasial, inventarisasi lahan potensial, dan visualisasi dashboard monitoring.</p>
+              <span class="tag">GIS & Dashboard</span>
+            </div>
+          </td>
+          <td>
+            <div class="project-art three">CIVIL WORKS</div>
+            <div class="project-info">
+              <h3>Pengawasan Infrastruktur</h3>
+              <p>Pengawasan pekerjaan trotoar dan proyek jalan, pemeriksaan mutu, evaluasi progres, serta dokumentasi lapangan.</p>
+              <span class="tag">Construction</span>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </section>
+    <footer>© 2026 Candra Ari Wibowo · Personal Profile & Portfolio</footer>
+  </main>
+</body>
+</html>
