@@ -7,11 +7,42 @@ const el={brandStrong:document.querySelector(".brand-strong"),brandLight:documen
 const money=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const categories=[...new Set(products.map(p=>p.category))];
-const banners=[
- {title:"TOOLS FOR BETTER WORK",sub:"Peralatan teknik untuk mendukung pekerjaan konstruksi dan lapangan.",img:"https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85"},
- {title:"PRECISION IN EVERY DETAIL",sub:"Temukan alat ukur dan instrumen survei untuk hasil pekerjaan yang akurat.",img:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85"},
- {title:"BUILT FOR THE FIELD",sub:"Perkakas, perlengkapan konstruksi, dan keselamatan kerja dalam satu katalog.",img:"https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=85"}
-];
+const bannerSets={
+ all:[
+  {title:"TOOLS FOR BETTER WORK",sub:"Pilihan peralatan teknik untuk mendukung pekerjaan konstruksi, survei, dan lapangan.",img:"https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1600&q=90"},
+  {title:"COMPLETE TOOLS, BETTER RESULTS",sub:"Temukan kebutuhan proyek dalam satu katalog TechCan.",img:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=90"},
+  {title:"READY FOR EVERY PROJECT",sub:"Peralatan kerja, instrumen, dan perlengkapan keselamatan.",img:"https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=90"}
+ ],
+ "Alat Ukur":[
+  {title:"PRECISION IN EVERY DETAIL",sub:"Instrumen survei dan alat ukur untuk hasil pekerjaan yang akurat.",img:"https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1600&q=90"},
+  {title:"MEASURE WITH CONFIDENCE",sub:"Peralatan pengukuran untuk kebutuhan proyek dan pemetaan.",img:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=90"}
+ ],
+ "Perkakas Listrik":[
+  {title:"POWER YOUR WORK",sub:"Perkakas listrik untuk mendukung pekerjaan konstruksi lebih efisien.",img:"https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=90"},
+  {title:"BUILT TO GET IT DONE",sub:"Solusi alat kerja bertenaga untuk kebutuhan proyek.",img:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=90"}
+ ],
+ "Keselamatan Kerja":[
+  {title:"SAFETY FIRST, ALWAYS",sub:"Perlengkapan keselamatan untuk mendukung perlindungan pekerja di lapangan.",img:"https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1600&q=90"},
+  {title:"PROTECT EVERY WORKDAY",sub:"Pilih perlengkapan safety sesuai kebutuhan pekerjaan.",img:"https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=90"}
+ ],
+ "Perkakas Tangan":[
+  {title:"THE RIGHT TOOL IN HAND",sub:"Perkakas tangan untuk pekerjaan perakitan, perawatan, dan konstruksi.",img:"https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=90"},
+  {title:"DETAILS MAKE THE DIFFERENCE",sub:"Perlengkapan kerja praktis untuk hasil yang lebih rapi.",img:"https://images.unsplash.com/photo-1581147036324-c1c89c2c8b5c?auto=format&fit=crop&w=1600&q=90"}
+ ],
+ "Peralatan Konstruksi":[
+  {title:"BUILT FOR THE FIELD",sub:"Peralatan konstruksi untuk mendukung pekerjaan proyek dari awal hingga akhir.",img:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=90"},
+  {title:"MAKE EVERY PROJECT MOVE",sub:"Perlengkapan konstruksi untuk kebutuhan pekerjaan lapangan.",img:"https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=90"}
+ ]
+};
+const heroCopy={
+ all:{label:"ENGINEERING TOOLS",tagline:"Complete tools for better projects.",support:"Explore reliable equipment for construction, surveying, and fieldwork.",side1:["PROJECT-READY TOOLS","Everything you need to support your next project."],side2:["QUALITY FOR EVERY TASK","Practical equipment for work on site and beyond."]},
+ "Alat Ukur":{label:"MEASURING TOOLS",tagline:"Measure accurately. Build confidently.",support:"Precision instruments for surveying, measurement, and dependable project results.",side1:["PRECISION INSTRUMENTS","Get accurate readings for every measurement."],side2:["SURVEY WITH CONFIDENCE","Reliable tools for field surveys and mapping."]},
+ "Perkakas Listrik":{label:"POWER TOOLS",tagline:"More power. Better performance.",support:"Power tools designed to make construction, installation, and repair work more efficient.",side1:["POWER YOUR PROJECT","Get the power you need to work efficiently."],side2:["BUILT FOR PERFORMANCE","Practical power tools for demanding tasks."]},
+ "Keselamatan Kerja":{label:"SAFETY EQUIPMENT",tagline:"Protect people. Work with confidence.",support:"Personal protective equipment to help keep workers safer on every job site.",side1:["WORKPLACE PROTECTION","Choose the right protection for every task."],side2:["SAFETY STARTS HERE","Support a safer and more prepared worksite."]},
+ "Perkakas Tangan":{label:"HAND TOOLS",tagline:"The right tools for every detail.",support:"Dependable hand tools for assembly, maintenance, finishing, and everyday work.",side1:["TOOLS IN YOUR HANDS","Practical tools for precise everyday tasks."],side2:["MADE FOR THE DETAILS","Get neat, controlled results with the right tool."]},
+ "Peralatan Konstruksi":{label:"CONSTRUCTION EQUIPMENT",tagline:"Equip your site. Move projects forward.",support:"Construction equipment to support efficient work from preparation to completion.",side1:["READY FOR THE JOBSITE","Essential equipment for on-site activities."],side2:["BUILD WITH CONFIDENCE","Support every stage of your construction project."]}
+};
+let banners=bannerSets.all;
 function init(){
  el.category.innerHTML='<option value="all">Semua Kategori</option>'+categories.map(c=>`<option value="${safe(c)}">${safe(c)}</option>`).join("");
  el.categoryNav.innerHTML=[{value:"all",label:"Semua Produk"},...categories.map(c=>({value:c,label:c}))].map(c=>`<li class="nav-item"><a href="#allProductsSection" class="nav-link ${c.value===state.category?"active":""}" data-cat="${safe(c.value)}">${safe(c.label)}</a></li>`).join("");
@@ -47,21 +78,68 @@ function render(){
  document.querySelectorAll("#categoryNav [data-cat]").forEach(a=>a.classList.toggle("active",a.dataset.cat===state.category));
 }
 function renderPagination(total){
- el.pagination.innerHTML="";if(total<=1)return;
- const add=(label,page,disabled=false,active=false)=>{const li=document.createElement("li");li.className=`page-item ${disabled?"disabled":""} ${active?"active":""}`;const b=document.createElement("button");b.type="button";b.className="page-link";b.textContent=label;b.disabled=disabled;if(!disabled&&!active)b.addEventListener("click",()=>{state.page=page;render();$("allProductsSection").scrollIntoView({behavior:"smooth"});});li.appendChild(b);el.pagination.appendChild(li);};
- add("«",state.page-1,state.page===1);
- let nums=total<=7?Array.from({length:total},(_,i)=>i+1):[1,...(state.page>3?["…"]:[]),...Array.from({length:Math.min(total-1,state.page+1)-Math.max(2,state.page-1)+1},(_,i)=>Math.max(2,state.page-1)+i),...(state.page<total-2?["…"]:[]),total];
- nums.forEach(n=>{if(n==="…"){const li=document.createElement("li");li.className="page-item disabled";li.innerHTML='<span class="page-link">…</span>';el.pagination.appendChild(li);}else add(String(n),n,false,n===state.page);});
- add("»",state.page+1,state.page===total);
+ const list=el.pagination;
+ list.innerHTML="";
+ if(total<=1)return;
+ const width=window.innerWidth;
+ const maxNumbers=width<=767?3:(width<=991?5:7);
+ const add=(label,page,disabled=false,active=false,ariaLabel="")=>{
+  const li=document.createElement("li");
+  li.className=`page-item${disabled?" disabled":""}${active?" active":""}`;
+  const b=document.createElement("button");
+  b.type="button";b.className="page-link";b.textContent=label;b.disabled=disabled;
+  if(ariaLabel)b.setAttribute("aria-label",ariaLabel);
+  if(active)b.setAttribute("aria-current","page");
+  if(!disabled&&!active)b.addEventListener("click",()=>{
+   state.page=page;render();
+   $("allProductsSection").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  li.appendChild(b);list.appendChild(li);
+ };
+ const dots=()=>{
+  const li=document.createElement("li");li.className="page-item pagination-ellipsis disabled";
+  li.innerHTML='<span class="page-link" aria-hidden="true">…</span>';list.appendChild(li);
+ };
+ add("‹",state.page-1,state.page===1,false,"Halaman sebelumnya");
+ let pages=[];
+ if(total<=maxNumbers+2)pages=Array.from({length:total},(_,i)=>i+1);
+ else{
+  const side=Math.floor(maxNumbers/2);
+  let first=Math.max(2,state.page-side);
+  let last=Math.min(total-1,first+maxNumbers-1);
+  first=Math.max(2,last-maxNumbers+1);
+  pages=[1];if(first>2)pages.push("…");
+  for(let n=first;n<=last;n++)pages.push(n);
+  if(last<total-1)pages.push("…");pages.push(total);
+ }
+ pages.forEach(n=>n==="…"?dots():add(String(n),n,false,n===state.page));
+ add("›",state.page+1,state.page===total,false,"Halaman berikutnya");
 }
 function renderBanner(){
- const b=banners[state.slide];el.hero.style.backgroundImage=`url("${b.img}")`;el.heroTitle.textContent=b.title;el.heroSub.textContent=b.sub;
- el.dots.innerHTML=banners.map((_,i)=>`<span class="hero-dot ${i===state.slide?"active":""}" data-slide="${i}"></span>`).join("");
- el.sub1.style.backgroundImage='url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=650&q=80")';
- el.sub2.style.backgroundImage='url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=650&q=80")';
+ banners=bannerSets[state.category]||bannerSets.all;
+ const copy=heroCopy[state.category]||heroCopy.all;
+ state.slide=Math.min(state.slide,banners.length-1);
+ const b=banners[state.slide];
+ el.hero.style.backgroundImage=`url("${b.img}")`;
+ el.heroTitle.textContent=b.title;
+ el.heroSub.textContent=`${copy.label} · ${copy.tagline} ${copy.support}`;
+ el.sub1.style.backgroundImage=`url("${(banners[(state.slide+1)%banners.length]||b).img}")`;
+ el.sub2.style.backgroundImage=`url("${(banners[(state.slide+2)%banners.length]||b).img}")`;
+ el.sub1Title.textContent=copy.side1[0];
+ el.sub1Text.textContent=copy.side1[1];
+ el.sub2Title.textContent=copy.side2[0];
+ el.sub2Text.textContent=copy.side2[1];
+ el.dots.innerHTML=banners.map((_,i)=>`<span class="hero-dot ${i===state.slide?"active":""}" data-slide="${i}" role="button" tabindex="0" aria-label="Banner ${i+1}"></span>`).join("");
 }
-function setCategory(cat){state.category=cat;state.page=1;render();}
-function reset(){state.search="";state.category="all";state.sort="default";state.page=1;state.perPage=8;el.search.value="";el.sort.value="default";el.perPage.value="8";render();}
+function setCategory(cat){
+ state.category=cat;state.page=1;state.slide=0;
+ renderBanner();render();
+}
+function reset(){
+ state.search="";state.category="all";state.sort="default";state.page=1;state.perPage=8;state.slide=0;
+ el.search.value="";el.sort.value="default";el.perPage.value="8";
+ renderBanner();render();
+}
 function addCart(id,qty=1){cart[id]=(cart[id]||0)+qty;if(cart[id]<=0)delete cart[id];updateCart();}
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0);}
 function total(){return Object.entries(cart).reduce((sum,[id,q])=>sum+(products.find(p=>p.id===Number(id))?.price||0)*q,0);}

@@ -14,3 +14,15 @@
 @media(max-width:991.98px){.hero-main{min-height:290px}.hero-main-content{max-width:85%;padding:22px 20px}.hero-sub{min-height:140px}.promo-block{min-height:165px}}
 @media(max-width:575.98px){.brand-logo .brand-strong{font-size:1.3rem}.brand-logo .brand-light{font-size:1.12rem}.cart-top-btn{padding:0 8px;font-size:.68rem;gap:4px}.hero-main{min-height:215px}.hero-main-content{max-width:100%;padding:16px}.hero-main-title{font-size:1.18rem;letter-spacing:.4px;margin-bottom:6px}.hero-main-sub{font-size:.78rem;margin-bottom:12px}.hero-btn{padding:6px 12px;font-size:.7rem}.hero-dots{bottom:10px;left:16px}.hero-slider-arrows{bottom:8px;right:10px}.hero-arrow-btn{width:24px;height:24px;font-size:.68rem}.hero-sub{min-height:105px}.hero-sub-content{padding:12px 14px}.hero-sub-title{font-size:.92rem}.hero-sub-text{font-size:.7rem}.section-heading{font-size:.94rem;margin:18px 0 10px;gap:8px}.product-body{padding:8px 8px 10px}.product-title{font-size:.76rem;margin-bottom:3px}.product-desc{display:none}.price-wrap{margin:4px 0 8px;font-size:.8rem;flex-direction:column;gap:1px}.btn-add-cart{font-size:.68rem;padding:6px 4px;min-height:30px}.product-cat-tag{font-size:.58rem;padding:1px 5px}.promo-block{min-height:140px}.promo-content{padding:14px 12px}.promo-title{font-size:.95rem}.promo-sub{font-size:.7rem}.filter-bar{padding:10px}.site-footer{padding:24px 0 20px}}
 @media(max-width:399.98px){.hero-main-title{font-size:1.05rem}.product-title{font-size:.72rem}.btn-add-cart{font-size:.64rem}}
+
+
+/* Pagination responsif */
+#allProductsSection nav[aria-label="Navigasi halaman"]{width:100%;max-width:100%;overflow-x:hidden}
+#pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:0 8px;margin:0}
+#pagination .page-item{margin:0}
+#pagination .page-link{min-width:38px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;margin:0;border-radius:5px;font-size:.82rem;line-height:1;touch-action:manipulation}
+#pagination .page-link:focus-visible{outline:3px solid rgba(37,99,235,.28);outline-offset:2px;box-shadow:none}
+#pagination .page-item.active .page-link{font-weight:700}
+#pagination .pagination-ellipsis .page-link{min-width:22px;padding-inline:2px;border-color:transparent;background:transparent}
+@media(max-width:575.98px){#pagination{gap:4px;padding-inline:2px}#pagination .page-link{min-width:36px;min-height:40px;padding:6px 8px;font-size:.8rem}}
+@media(max-width:359.98px){#pagination{gap:3px}#pagination .page-link{min-width:32px;min-height:38px;padding:5px 6px}}
